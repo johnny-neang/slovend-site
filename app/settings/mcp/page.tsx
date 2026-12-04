@@ -4,6 +4,7 @@ import { getCtx } from "@/lib/dashboard";
 import { getMcpStatus } from "@/lib/mcp-activity";
 import { READ_TOOLS } from "@/lib/tools";
 import CopyField from "@/components/CopyField";
+import { SITE_ORIGIN } from "@/lib/site";
 
 export const metadata: Metadata = { title: "MCP · Slovend Intelligence" };
 export const dynamic = "force-dynamic";
@@ -27,7 +28,7 @@ export default async function McpPage() {
   const ctx = await getCtx();
   const connected = Boolean(ctx.conn);
   const configured = Boolean(process.env.WORKOS_AUTHKIT_DOMAIN);
-  const url = process.env.MCP_RESOURCE_URL || "https://www.slovend.com/api/mcp";
+  const url = process.env.MCP_RESOURCE_URL || `${SITE_ORIGIN}/api/mcp`;
   const status = ctx.email ? await getMcpStatus(ctx.email) : null;
   const used = (status?.totalCalls ?? 0) > 0;
 

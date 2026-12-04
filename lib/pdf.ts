@@ -10,6 +10,7 @@ import {
 import type { ReportSummary } from "@/lib/reports";
 import type { AlertsSummary } from "@/lib/alerts";
 import { SLOVEND_WORDMARK_WHITE_B64, SLOVEND_WORDMARK_WHITE_DIMS } from "@/lib/brand-logo";
+import { SITE_HOST } from "@/lib/site";
 
 const CHERRY = rgb(0.8196, 0.1686, 0.2471);
 const INK = rgb(0.094, 0.082, 0.075);
@@ -70,7 +71,7 @@ function drawHeader(page: PDFPage, f: Fonts, logo: PDFImage, rightTop: string) {
   const logoW = logoH * (SLOVEND_WORDMARK_WHITE_DIMS.w / SLOVEND_WORDMARK_WHITE_DIMS.h);
   page.drawImage(logo, { x: M, y: H - 43 - logoH / 2, width: logoW, height: logoH });
   k.right(rightTop, W - M, H - 44, 9, f.helvB, WHITE);
-  k.right("slovend.com", W - M, H - 58, 8, f.helv, PINK);
+  k.right(SITE_HOST, W - M, H - 58, 8, f.helv, PINK);
 }
 
 function drawFooter(page: PDFPage, f: Fonts, note?: string) {
