@@ -1,7 +1,7 @@
 /**
  * Email allowlist for the private beta.
  * AUTH_ALLOWLIST is a comma-separated list of exact emails and/or @domains, e.g.
- *   "johnny@uppercloud.com,@futurenow.co,@slovend.com"
+ *   "johnny@uppercloud.com,@futurenow.co"
  * If unset/empty, access is CLOSED (nobody is allowed) — fail safe for a private beta.
  */
 export function parseAllowlist(raw: string | undefined | null): string[] {

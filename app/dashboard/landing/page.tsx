@@ -4,6 +4,7 @@ import { getCtx, machineLabel } from "@/lib/dashboard";
 import DashError from "@/components/DashError";
 import LandingManager from "@/components/LandingManager";
 import { getLandingConfig, listLandingAssets, getLandingScanStats } from "@/lib/landing";
+import { SITE_ORIGIN } from "@/lib/site";
 
 export const metadata: Metadata = { title: "Landing Page · Slovend Intelligence" };
 export const dynamic = "force-dynamic";
@@ -33,10 +34,9 @@ export default async function LandingDashboardPage({
     ? await getLandingScanStats(ctx.email, ctx.machineId)
     : { total: 0, last7: 0, last30: 0, daily: [] };
 
-  const origin = (process.env.AUTH_URL ?? "https://www.slovend.com").replace(/\/$/, "");
   const handle = config?.slug || machineNumber;
-  const publicUrl = `${origin}/vending/${handle}`;
-  const trackingUrl = `${origin}/q/${handle}`;
+  const publicUrl = `${SITE_ORIGIN}/vending/${handle}`;
+  const trackingUrl = `${SITE_ORIGIN}/q/${handle}`;
   const qrLabel = config?.title || config?.slug || machineNumber || "slovend";
   const safeUser = (ctx.email ?? "").replace(/[^a-z0-9]/gi, "_");
   const uploadPrefix = `landing-assets/${safeUser}/${ctx.machineId}/`;
